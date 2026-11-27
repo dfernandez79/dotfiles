@@ -62,8 +62,6 @@ claude-personal() {
   CLAUDE_CONFIG_DIR="$HOME/.config/claude-personal" command claude "$@"
 }
 
-alias claude=claude-work
-
 # ---------------------------------------------------------------------------
 # Worktrunk Integration
 
@@ -117,5 +115,3 @@ unset funcs function_dir
 
 # Initialize zsh completions
 autoload -Uz compinit && compinit
-
-

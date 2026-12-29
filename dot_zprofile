@@ -1,4 +1,6 @@
 eval "$(/opt/homebrew/bin/brew shellenv)"
+# brew exports FPATH, which goes stale in child processes when zsh is upgraded
+typeset +x FPATH
 
 [[ -r "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
 [[ -r "$HOME/.swiftly/env.sh" ]] && source "$HOME/.swiftly/env.sh"

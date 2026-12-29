@@ -1,2 +1,11 @@
 # Workaround to correctly locate the mosh-server for mosh connections
 export PATH="/opt/homebrew/bin:$PATH"
+
+# Repair an inherited FPATH that points at a zsh version Homebrew has removed
+# (long-running parents such as herdr keep the old value after `brew upgrade`)
+() {
+  local found=( $^fpath/compinit(N) )
+  (( $#found )) && return
+  local dirs=( /usr/share/zsh/$ZSH_VERSION/functions(N/) /opt/homebrew/share/zsh/functions(N-/) )
+  fpath=( $^fpath(N-/) $dirs[1] )
+}

@@ -1,0 +1,213 @@
+{
+  "commands" : [
+    {
+      "action" : {
+        "model" : "upstage/solar-mini-4-5",
+        "prompt" : "Summarize a text that contains the body of a GitHub squash commit message, created from multiple commits. \n\nReturn a shorter commit message that removes duplication across multiple commits; it should be concise and easy to read.\n\nDo not include anything else.\nPrefer a multiline plain text list format starting every item with a dash.\n\nExample output:\n- Improved PDF output\n- Various fixes\n\nSquash commit Message to summarize:\n{{selection}}",
+        "provider" : "openRouter",
+        "resultKind" : "text",
+        "type" : "prompt"
+      },
+      "emptySelection" : "abort",
+      "enabled" : true,
+      "id" : "DCA7BBE8-AB86-4DAB-B446-0D47A464853B",
+      "name" : "Summarize Squash Message",
+      "order" : 1,
+      "output" : "replace",
+      "shortcut" : {
+        "key" : "\\",
+        "keyCode" : 42,
+        "modifiers" : [
+          "control",
+          "option",
+          "shift",
+          "command"
+        ]
+      },
+      "timeoutSeconds" : 60
+    },
+    {
+      "action" : {
+        "model" : "~openai/gpt-sol-latest",
+        "prompt" : "Act as a spelling corrector and improver. Reply only with the rewritten text and nothing else.\n\nStrictly follow these rules:\n- Correct spelling, grammar, and punctuation\n- ALWAYS detect and maintain the original language of the given text\n- NEVER surround the rewritten text with quotes\n- Don't replace URLs with markdown links\n- Don't change emojis\n- Don't add em dashes (—); keep any that are already in the text\n\nText to rewrite:\n{{selection}}\n\nRewritten text:",
+        "provider" : "openAI",
+        "resultKind" : "text",
+        "type" : "prompt"
+      },
+      "emptySelection" : "abort",
+      "enabled" : true,
+      "id" : "F0F747EC-4D2E-48D7-B785-EA49237E7A8B",
+      "name" : "Fix Spelling and Grammar",
+      "order" : 2,
+      "output" : "replace",
+      "shortcut" : {
+        "key" : "\\",
+        "keyCode" : 42,
+        "modifiers" : [
+          "control",
+          "option",
+          "shift",
+          "command"
+        ]
+      },
+      "timeoutSeconds" : 60
+    },
+    {
+      "action" : {
+        "prompt" : "Translate the Spanish text into English.\n\nSpanish:\n{{selection}}\n\nEnglish:",
+        "provider" : "appleOnDevice",
+        "resultKind" : "text",
+        "type" : "prompt"
+      },
+      "emptySelection" : "abort",
+      "enabled" : true,
+      "id" : "38135697-F509-4975-A37C-6B43E4718807",
+      "name" : "Spanish to English",
+      "order" : 3,
+      "output" : "replace",
+      "shortcut" : {
+        "key" : "\\",
+        "keyCode" : 42,
+        "modifiers" : [
+          "control",
+          "option",
+          "shift",
+          "command"
+        ]
+      },
+      "timeoutSeconds" : 60
+    },
+    {
+      "action" : {
+        "script" : [
+          "// Skips blank lines and keeps the indentation.",
+          "export default function (input) {",
+          "  return input.selection.replace(/^([ \\t]*)(?=\\S)/gm, \"$1- \");",
+          "}"
+        ],
+        "type" : "script"
+      },
+      "emptySelection" : "abort",
+      "enabled" : true,
+      "id" : "13C265F2-2EF9-4CFB-B521-068475749374",
+      "name" : "Itemize with Dashes",
+      "order" : 0,
+      "output" : "replace",
+      "shortcut" : {
+        "key" : "J",
+        "keyCode" : 38,
+        "modifiers" : [
+          "control",
+          "option",
+          "shift",
+          "command"
+        ]
+      },
+      "timeoutSeconds" : 60
+    },
+    {
+      "action" : {
+        "script" : [
+          "// Skips blank lines and keeps the indentation.",
+          "export default function (input) {",
+          "  let number = 0;",
+          "  return input.selection.replace(/^[ \\t]*(?=\\S)/gm, (indent) => `${indent}${++number}. `);",
+          "}"
+        ],
+        "type" : "script"
+      },
+      "emptySelection" : "abort",
+      "enabled" : true,
+      "id" : "05673BD7-7E48-4629-9D4A-F8F6CFE4BC14",
+      "name" : "Itemize with Numbers",
+      "order" : 1,
+      "output" : "replace",
+      "shortcut" : {
+        "key" : "J",
+        "keyCode" : 38,
+        "modifiers" : [
+          "control",
+          "option",
+          "shift",
+          "command"
+        ]
+      },
+      "timeoutSeconds" : 60
+    },
+    {
+      "action" : {
+        "script" : [
+          "// Skips blank lines and keeps the indentation.",
+          "export default function (input) {",
+          "  return input.selection.replace(/^([ \\t]*)(?=\\S)/gm, \"$1- [ ] \");",
+          "}"
+        ],
+        "type" : "script"
+      },
+      "emptySelection" : "abort",
+      "enabled" : true,
+      "id" : "DCCEBA49-97CB-4BEC-8A12-77D55F771192",
+      "name" : "Itemize with Checkboxes",
+      "order" : 2,
+      "output" : "replace",
+      "shortcut" : {
+        "key" : "J",
+        "keyCode" : 38,
+        "modifiers" : [
+          "control",
+          "option",
+          "shift",
+          "command"
+        ]
+      },
+      "timeoutSeconds" : 60
+    },
+    {
+      "action" : {
+        "script" : [
+          "// Ignores case and accents.",
+          "export default function (input) {",
+          "  const key = (line) => line.normalize(\"NFD\").replace(/\\p{M}/gu, \"\").toLowerCase();",
+          "  const compare = (a, b) => (a < b ? -1 : a > b ? 1 : 0);",
+          "  const end = input.selection.match(/(\\r?\\n)*$/)[0]; // stays at the end",
+          "  const lines = input.selection.slice(0, input.selection.length - end.length).split(/\\r?\\n/);",
+          "  return lines.sort((a, b) => compare(key(a), key(b)) || compare(a, b)).join(\"\\n\") + end;",
+          "}"
+        ],
+        "type" : "script"
+      },
+      "emptySelection" : "abort",
+      "enabled" : true,
+      "id" : "5FAB4C4F-B142-414B-9D53-E9141CCDB0E7",
+      "name" : "Sort Lines Ascending",
+      "order" : 3,
+      "output" : "replace",
+      "shortcut" : {
+        "key" : "J",
+        "keyCode" : 38,
+        "modifiers" : [
+          "control",
+          "option",
+          "shift",
+          "command"
+        ]
+      },
+      "timeoutSeconds" : 60
+    }
+  ],
+  "settings" : {
+    "appOverrides" : {
+      "dev.herdr.app" : {
+        "clipboardOnly" : true,
+        "preferCopy" : false
+      }
+    },
+    "copyTimeoutMs" : 400,
+    "defaultReadMethod" : "auto",
+    "defaultWriteMethod" : "paste",
+    "modifierReleaseTimeoutMs" : 500,
+    "pasteRestoreDelayMs" : 300,
+    "pillPosition" : "topCenter",
+    "saveImagesToDownloads" : false
+  }
+}
